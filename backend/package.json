@@ -1,11 +1,13 @@
 {
   "name": "hono-backend",
-  "module": "index.js",
+  "module": "index.ts",
   "type": "module",
   "scripts": {
-    "start": "bun run index.js"
+    "start": "bun run src/index.ts",
+    "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
     "hono": "^4.10.6",
     "postgres": "^3.4.7"
   },

@@ -1,6 +1,6 @@
 import { Context } from "hono";
-import { sql } from "../postgres";
 import { BlankEnv, BlankInput } from "hono/types";
+import { sql } from "../postgres.js";
 
 export default async function getHomepage(
   ctx: Context<BlankEnv, "/", BlankInput>

@@ -9,10 +9,10 @@ COPY package.json bun.lockb* ./
 RUN bun install --production
 
 # Copia il codice sorgente
-COPY src/* .env ./
+COPY . ./
 
 # Espone la porta
 EXPOSE 3000
 
 # Comando di avvio
-CMD ["bun", "run", "index.ts"]
+CMD ["bun", "run", "dev"]

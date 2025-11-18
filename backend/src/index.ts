@@ -1,9 +1,11 @@
 import { Hono } from "hono";
-
-import getHomepage from "./routes/homepage";
+import getHomepage from "./routes/homepage.js";
+import { cors } from "hono/cors";
 
 const app = new Hono();
 
+// Abilita CORS per tutte le rotte
+app.use("/*", cors());
 app.get("/", getHomepage);
 
 const port = 3000;
