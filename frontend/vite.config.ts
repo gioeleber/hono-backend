@@ -4,7 +4,11 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: true, // Necessario per Docker
+    host: true, // Listen on all interfaces
     port: 5173,
+    hmr: {
+      host: "localhost", // Change to your domain in production
+      port: 5173,
+    },
   },
 });

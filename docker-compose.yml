@@ -5,12 +5,17 @@ services:
       - "5173:5173"
     depends_on:
       - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules # Prevent node_modules sync
     env_file:
       - .env
     networks:
       - hono-net
   backend:
     build: ./backend
+    volumes:
+      - ./backend:/usr/src/app
     ports:
       - "3000:3000"
     environment:
