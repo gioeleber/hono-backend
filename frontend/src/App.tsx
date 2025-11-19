@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import styles from "./styles/app.module.scss";
+const x = ["s", "m"];
 
 function App() {
   const [data, setData] = useState<null | Record<string, any>>(null);
@@ -25,6 +26,9 @@ function App() {
       <h1>Frontend React su Bun 🍔</h1>
       <div>
         <h2>Stato del Backend:</h2>
+        {x.map((xs) => (
+          <p>{xs}</p>
+        ))}
         {loading ? (
           <p>Caricamento...</p>
         ) : data ? (
