@@ -10,7 +10,7 @@ import tseslint from "typescript-eslint";
 const jsFiles = ["**/*.{js,jsx,ts,tsx,mts,mjs}"];
 
 export default defineConfig([
-  globalIgnores(["dist/*", "node/modules/*"]),
+  globalIgnores(["dist"]),
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   reactRefresh.configs.vite,
@@ -28,8 +28,13 @@ export default defineConfig([
     files: jsFiles,
     plugins: { js },
     extends: ["js/recommended"],
-    languageOptions: { globals: globals.browser },
+    languageOptions: {
+      globals: globals.browser,
+    },
     rules: {
+      ...reactHooks.configs.recommended.rules,
+      ...reactRefresh.configs.vite.rules,
+      ...reactCompiler.configs.recommended.rules,
       "react/react-in-jsx-scope": "off",
     },
   },
