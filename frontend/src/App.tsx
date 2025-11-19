@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import styles from "./styles/app.module.scss";
 
 function App() {
   const [data, setData] = useState<null | Record<string, any>>(null);
@@ -20,7 +21,7 @@ function App() {
   }, []);
 
   return (
-    <div>
+    <div className={styles.wrapper}>
       <h1>Frontend React su Bun 🍔</h1>
       <div>
         <h2>Stato del Backend:</h2>
@@ -40,7 +41,9 @@ function App() {
             <pre>{JSON.stringify(data, null, 2)}</pre>
           </div>
         ) : (
-          <p>Errore di connessione al backend</p>
+          <p className={styles["text-error"]}>
+            Errore di connessione al backend
+          </p>
         )}
       </div>
     </div>

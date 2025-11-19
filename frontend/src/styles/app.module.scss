@@ -1,0 +1,12 @@
+@use "sass:meta";
+@use "globals";
+
+.wrapper {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-block: 4rem;
+  padding-inline: 1rem;
+}
+.text-error {
+  color: globals.$text-error;
+}
