@@ -1,14 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import styles from "./styles/app.module.scss";
-const x = ["s", "m"];
 
 function App() {
-  const [data, setData] = useState<null | Record<string, any>>(null);
+  const [data, setData] = useState<null | Record<string, string>>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Nota: 'localhost' qui funziona perché è il browser dell'utente che fa la richiesta,
-    // non il container Docker.
     fetch("http://localhost:3000/")
       .then((res) => res.json())
       .then((data) => {
@@ -26,9 +23,6 @@ function App() {
       <h1>Frontend React su Bun 🍔</h1>
       <div>
         <h2>Stato del Backend:</h2>
-        {x.map((xs) => (
-          <p>{xs}</p>
-        ))}
         {loading ? (
           <p>Caricamento...</p>
         ) : data ? (

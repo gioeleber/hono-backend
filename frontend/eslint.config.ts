@@ -1,32 +1,27 @@
 import js from "@eslint/js";
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
+import reactRefresh from "eslint-plugin-react-refresh";
+import reactCompiler from "eslint-plugin-react-compiler";
+import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
-import react from "eslint-plugin-react";
-import json from "@eslint/json";
-import { defineConfig } from "eslint/config";
 
-const jsFiles = ["src/**/*.{js,jsx,ts,tsx,mts,mjs}"];
+const jsFiles = ["**/*.{js,jsx,ts,tsx,mts,mjs}"];
 
 export default defineConfig([
+  globalIgnores(["dist/*", "node/modules/*"]),
+  tseslint.configs.recommended,
+  reactHooks.configs.flat.recommended,
+  reactRefresh.configs.vite,
+  reactCompiler.configs.recommended,
   {
     files: jsFiles,
     ...react.configs.flat.recommended,
-    settings: { react: { version: "detect" } },
+    settings: { react: { version: "19.2" } },
     languageOptions: {
       ...react.configs.flat.recommended.languageOptions,
-      globals: {
-        ...globals.serviceworker,
-        ...globals.browser,
-      },
-    },
-  },
-  tseslint.configs.recommendedTypeChecked,
-  {
-    languageOptions: {
-      parserOptions: {
-        projectService: true,
-        // tsconfigRootDir: "/src",
-      },
+      globals: globals.browser,
     },
   },
   {
@@ -34,23 +29,8 @@ export default defineConfig([
     plugins: { js },
     extends: ["js/recommended"],
     languageOptions: { globals: globals.browser },
-  },
-  {
-    files: ["src/**/*.json"],
-    plugins: { json },
-    language: "json/json",
-    extends: ["json/recommended"],
-  },
-  {
-    files: ["src/**/*.jsonc"],
-    plugins: { json },
-    language: "json/jsonc",
-    extends: ["json/recommended"],
-  },
-  {
-    files: ["src/**/*.json5"],
-    plugins: { json },
-    language: "json/json5",
-    extends: ["json/recommended"],
+    rules: {
+      "react/react-in-jsx-scope": "off",
+    },
   },
 ]);

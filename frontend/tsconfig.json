@@ -15,9 +15,9 @@
     "types": ["vite/client"]
   },
   "include": [
-    "src",
-    "src/**/*.d.ts",
+    "src/**/*",
     "global.d.ts",
+    "eslint.config.ts",
     "vite-env.d.ts",
     "vite.config.ts"
   ],
