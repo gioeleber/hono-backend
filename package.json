@@ -1,8 +1,13 @@
 {
   "name": "hono-backend",
   "type": "module",
+  "scripts": {
+    "lint:fe": "cd ./frontend && bun run lint",
+    "lint:be": "cd ./backend && bun run lint"
+  },
   "lint-staged": {
-    "*": "cd ./frontend && bun run lint && cd ../backend && bun run lint"
+    "./frontend/**/*.{js,jsx,ts,tsx}": "bun run lint:fe",
+    "./backend/**/*.{js,jsx,ts,tsx}": "bun run lint:be"
   },
   "devDependencies": {
     "@types/bun": "latest",

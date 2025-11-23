@@ -20,7 +20,7 @@ export default defineConfig([
   reactRefresh.configs.vite,
   reactCompiler.configs.recommended,
   {
-    files: ["**/*.{js,jsx,ts,tsx,mjs,mts}"],
+    files: ["**/*.{js,jsx,ts,tsx}"],
     plugins: {
       react,
     },

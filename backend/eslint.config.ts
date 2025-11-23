@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint";
 // Impostazioni aggiuntive (opzionali)
 const customConfig = {
   // Specifica i file a cui applicare questa configurazione
-  files: ["**/*.{js,jsx,ts,tsx,mjs,mts}"],
+  files: ["**/*.{js,jsx,ts,tsx}"],
   // Imposta le opzioni della lingua (es. per il runtime)
   languageOptions: {
     // Opzionale: Imposta il parser su typescript-eslint
