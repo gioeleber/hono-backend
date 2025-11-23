@@ -1,5 +1,5 @@
-import { Context } from "hono";
-import { BlankEnv, BlankInput } from "hono/types";
+import type { Context } from "hono";
+import type { BlankEnv, BlankInput } from "hono/types";
 import { sql } from "../postgres.js";
 
 export default async function getHomepage(
@@ -7,7 +7,7 @@ export default async function getHomepage(
 ) {
   try {
     // Eseguiamo una query semplice per verificare la connessione
-    const result = await sql`SELECT version()`;
+    const result: { version: string }[] = await sql`SELECT version()`;
 
     return ctx.json({
       messaggio: "Benvenuto nella mia app Hono su Bun!",

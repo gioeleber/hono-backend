@@ -1,6 +1,6 @@
 import { Hono } from "hono";
-import getHomepage from "./routes/homepage.js";
 import { cors } from "hono/cors";
+import getHomepage from "./routes/homepage.js";
 
 const app = new Hono();
 
@@ -8,7 +8,7 @@ const app = new Hono();
 app.use("/*", cors());
 app.get("/", getHomepage);
 
-const port = 3000;
+const port = "3000";
 console.log(`Server in ascolto su http://localhost:${port}`);
 
 // Bun esegue il server nativamente esportando questo oggetto
