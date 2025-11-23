@@ -1,0 +1,12 @@
+{
+  "name": "hono-backend",
+  "type": "module",
+  "lint-staged": {
+    "*": "cd ./frontend && bun run lint && cd ../backend && bun run lint"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7"
+  }
+}
